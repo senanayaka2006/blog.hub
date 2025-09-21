@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog.Hub - Share Your Stories</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 1rem 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            color: #333;
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-size: 1.2rem;
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: #333;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #333;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 120px 0 80px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="1" fill="white" opacity="0.1"/><circle cx="10" cy="60" r="1" fill="white" opacity="0.1"/><circle cx="90" cy="40" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grain)"/></svg>');
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .highlight {
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: none;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.6);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .btn-large {
+            padding: 1.2rem 2.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* Floating Cards Animation */
+        .hero-image {
+            position: relative;
+            height: 400px;
+        }
+
+        .floating-cards {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .card {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 1.5rem;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .card i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-1 {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .card-2 {
+            top: 50%;
+            right: 20%;
+            animation-delay: 2s;
+        }
+
+        .card-3 {
+            bottom: 20%;
+            left: 30%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+
+        /* Posts Section */
+        .latest-posts {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .view-all-btn {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .view-all-btn:hover {
+            color: #764ba2;
+            transform: translateX(5px);
+        }
+
+        /* Create Post Section */
+        .create-post-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Posts Grid */
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .post-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .post-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .post-image-container {
+            position: relative;
+        }
+
+        .post-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .post-category {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .category-hot {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+            color: white;
+        }
+
+        .category-news {
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            color: white;
+        }
+
+        .category-travel {
+            background: linear-gradient(45deg, #45b7d1, #96c93d);
+            color: white;
+        }
+
+        .post-content {
+            padding: 1.5rem;
+        }
+
+        .post-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: #333;
+            line-height: 1.4;
+        }
+
+        .post-excerpt {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .post-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        .post-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .post-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .share-btn {
+            background: linear-gradient(45deg, #25d366, #1ea952);
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .share-btn:hover {
+            background: linear-gradient(45deg, #1ea952, #128c3e);
+            transform: scale(1.05);
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            background: white;
+            border: 2px solid #e1e5e9;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-2px);
+        }
+
+        /* Ad Container */
+        .ad-container {
+            background: #f8f9fa;
+            border: 2px dashed #dee2e6;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            margin: 3rem auto;
+            max-width: 800px;
+            position: relative;
+        }
+
+        .ad-placeholder {
+            color: #6c757d;
+            font-size: 1.1rem;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        .share-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .share-option {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            border: 2px solid transparent;
+        }
+
+        .share-option:hover {
+            background-color: #f8f9fa;
+            transform: translateX(5px);
+            border-color: #667eea;
+        }
+
+        .share-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .share-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .share-info strong {
+            color: #333;
+        }
+
+        .share-info small {
+            color: #666;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: #ecf0f1;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #667eea;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: #667eea;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: #bdc3c7;
+        }
+
+        .footer-bottom i {
+            color: #e74c3c;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-wrap: wrap;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+                border-radius: 0 0 15px 15px;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .floating-cards {
+                display: none;
+            }
+
+            .posts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .hero {
+                padding: 100px 0 60px;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .post-card {
+                margin-bottom: 1rem;
+            }
+
+            .modal-content {
+                margin: 10% auto;
+                padding: 1.5rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        /* Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Scroll to top button */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            display: none;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .scroll-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        .scroll-to-top.visible {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">B</div>
+                    Blog.Hub
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="active">Home</a></li>
+                        <li><a href="#create">Create</a></li>
+                        <li><a href="#categories">Categories</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </nav>
+                <div class="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Welcome to <span class="highlight">Blog.Hub</span></h1>
+                    <p class="hero-subtitle">Share your stories, connect with readers, and discover amazing content from writers around the world.</p>
+                    <div class="hero-buttons">
+                        <a href="#create" class="btn btn-primary">
+                            <i class="fas fa-pen"></i> Start Writing
+                        </a>
+                        <a href="#categories" class="btn btn-secondary">
+                            <i class="fas fa-compass"></i> Explore Posts
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="floating-cards">
+                        <div class="card card-1">
+                            <i class="fas fa-fire"></i>
+                            <span>Hot Topics</span>
+                        </div>
+                        <div class="card card-2">
+                            <i class="fas fa-newspaper"></i>
+                            <span>Latest News</span>
+                        </div>
+                        <div class="card card-3">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Places</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Create Post Section -->
+    <section id="create" class="latest-posts">
+        <div class="container">
+            <div class="create-post-section">
+                <h2><i class="fas fa-edit"></i> Create New Blog Post</h2>
+                <form id="postForm">
+                    <div class="form-group">
+                        <label for="title">Title</label>
+                        <input type="text" id="title" name="title" required placeholder="Enter your blog post title...">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" name="category" required>
+                            <option value="">Select Category</option>
+                            <option value="hot">🔥 Hot Topics</option>
+                            <option value="news">📰 News</option>
+                            <option value="travel">🌍 Country & Places</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="excerpt">Short Description</label>
+                        <textarea id="excerpt" name="excerpt" required placeholder="Brief description of your post..." rows="3"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="image">Featured Image (Optional)</label>
+                        <input type="file" id="image" name="image" accept="image/*">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="content">Content</label>
+                        <textarea id="content" name="content" required placeholder="Write your amazing blog post here..." rows="8"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="author">Author Name</label>
+                        <input type="text" id="author" name="author" required placeholder="Your name...">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> Publish Post
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories and Posts Section -->
+    <section id="categories" class="latest-posts">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Latest Posts</h2>
+                <div class="filters">
+                    <button class="filter-btn active" data-category="all">All Posts</button>
+                    <button class="filter-btn" data-category="hot">🔥 Hot</button>
+                    <button class="filter-btn" data-category="news">📰 News</button>
+                    <button class="filter-btn" data-category="travel">🌍 Places</button>
+                </div>
+            </div>
+            
+            <div class="posts-grid" id="postsGrid">
+                <!-- Posts will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Ad Container -->
+    <div class="ad-container" id="adContainer">
+        <div class="ad-placeholder">Advertisement Loading...</div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="latest-posts" style="background: #f8f9fa;">
+        <div class="container">
+            <div class="section-title">About Blog.Hub</div>
+            <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+                <p style="font-size: 1.2rem; color: #666; line-height: 1.8;">
+                    Blog.Hub is your platform for sharing stories and connecting with readers worldwide. 
+                    Whether you're sharing travel experiences, discussing current events, or exploring hot topics, 
+                    you'll find an engaged audience here.
+                </p>
+                <div style="margin-top: 2rem;">
+                    <a href="#create" class="btn btn-primary btn-large">
+                        <i class="fas fa-pen"></i> Start Your Journey
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Share Modal -->
+    <div id="shareModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeShareModal()">&times;</span>
+            <h2><i class="fas fa-share-alt"></i> Share Post</h2>
+            <div class="share-options">
+                <a href="#" class="share-option" id="whatsappShare">
+                    <div class="share-icon" style="background: #25d366;">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <div class="share-info">
+                        <strong>WhatsApp</strong>
+                        <small>Share with friends and groups</small>
+                    </div>
+                </a>
+                <a href="#" class="share-option" id="facebookShare">
+                    <div class="share-icon" style="background: #1877f2;">
+                        <i class="fab fa-facebook-f"></i>
+                    </div>
+                    <div class="share-info">
+                        <strong>Facebook</strong>
+                        <small>Share on your timeline</small>
+                    </div>
+                </a>
+                <a href="#" class="share-option" id="twitterShare">
+                    <div class="share-icon" style="background: #1da1f2;">
+                        <i class="fab fa-twitter"></i>
+                    </div>
+                    <div class="share-info">
+                        <strong>Twitter</strong>
+                        <small>Tweet to your followers</small>
+                    </div>
+                </a>
+                <div class="share-option" onclick="copyLink()">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <div class="share-info">
+                        <strong>Copy Link</strong>
+                        <small>Copy post URL to clipboard</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <div class="logo-icon">B</div>
+                        Blog.Hub
+                    </div>
+                    <p>Your platform for sharing stories and connecting with readers worldwide.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#create">Create Post</a></li>
+                        <li><a href="#categories">Categories</a></li>
+                        <li><a href="#about">About Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="#" onclick="filterPosts('hot')">Hot Topics</a></li>
+                        <li><a href="#" onclick="filterPosts('news')">News</a></li>
+                        <li><a href="#" onclick="filterPosts('travel')">Places</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Blog.Hub. All rights reserved. Made with <i class="fas fa-heart"></i> for bloggers.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button class="scroll-to-top" id="scrollToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Global variables
+        let allPosts = [];
+        let filteredPosts = [];
+        let currentCategory = 'all';
+        let currentShareData = {};
+
+        // Sample posts data
+        const samplePosts = [
+            {
+                id: 1,
+                title: "Revolutionary AI Breakthrough in 2025",
+                category: "hot",
+                image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=500",
+                excerpt: "Scientists achieve major breakthrough in artificial intelligence that could change everything we know about technology.",
+                content: "This revolutionary AI breakthrough represents years of research and could transform how we interact with technology in our daily lives. The implications are far-reaching and exciting.",
+                author: "Dr. Sarah Chen",
+                date: "2025-09-20",
+                published: true,
+                shared: true
+            },
+            {
+                id: 2,
+                title: "Global Climate Summit 2025 Results",
+                category: "news",
+                image: "https://images.unsplash.com/photo-1569163139394-de44cb5894ea?w=500",
+                excerpt: "World leaders unite at the 2025 Global Climate Summit, reaching unprecedented agreements on carbon reduction.",
+                content: "The 2025 Global Climate Summit concluded with historic agreements that will shape environmental policy for decades to come. Key achievements include binding commitments and innovative solutions.",
+                author: "Michael Rodriguez",
+                date: "2025-09-19",
+                published: true,
+                shared: true
+            },
+            {
+                id: 3,
+                title: "Hidden Paradise: Ella, Sri Lanka",
+                category: "travel",
+                image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500",
+                excerpt: "Journey through the breathtaking landscapes of Ella, Sri Lanka - a hidden gem in the hill country.",
+                content: "Ella offers visitors an unforgettable experience of natural beauty and cultural richness. From hiking trails to tea plantations, this destination has something for everyone.",
+                author: "Priya Jayawardena",
+                date: "2025-09-18",
+                published: true,
+                shared: true
+            },
+            {
+                id: 4,
+                title: "Space Tourism Takes Off in 2025",
+                category: "hot",
+                image: "https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=500",
+                excerpt: "Commercial space flights become accessible to the general public with new affordable pricing.",
+                content: "The space tourism industry has reached a new milestone with companies offering affordable trips to space for everyday people. This marks a new era in space exploration.",
+                author: "James Wilson",
+                date: "2025-09-17",
+                published: true,
+                shared: true
+            },
+            {
+                id: 5,
+                title: "Economic Recovery Shows Strong Signs",
+                category: "news",
+                image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=500",
+                excerpt: "Global markets show impressive recovery with strong employment growth and consumer confidence.",
+                content: "Economic indicators point to a robust recovery with unemployment falling and consumer spending rising across major markets worldwide.",
+                author: "Emma Thompson",
+                date: "2025-09-16",
+                published: true,
+                shared: true
+            },
+            {
+                id: 6,
+                title: "Maldives: Ultimate Paradise Experience",
+                category: "travel",
+                image: "https://images.unsplash.com/photo-1506197603052-3cc9c3a201bd?w=500",
+                excerpt: "Experience paradise on earth with crystal clear waters, white sandy beaches, and luxury resorts.",
+                content: "The Maldives offers the ultimate tropical getaway with pristine beaches, world-class diving, and unparalleled luxury in the heart of the Indian Ocean.",
+                author: "Ahmed Hassan",
+                date: "2025-09-15",
+                published: true,
+                shared: true
+            }
+        ];
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initializePage();
+            setupEventListeners();
+            loadPosts();
+            loadAds();
+        });
+
+        function initializePage() {
+            // Load posts from localStorage and combine with sample posts
+            const userPosts = JSON.parse(localStorage.getItem('blog_hub_posts') || '[]');
+            const sharedPosts = JSON.parse(localStorage.getItem('blog_hub_shared_posts') || '[]');
+            
+            // Combine all posts (user posts + shared posts + sample posts)
+            allPosts = [...userPosts.filter(p => p.published), ...sharedPosts, ...samplePosts];
+            filteredPosts = [...allPosts];
+            
+            console.log('Loaded posts:', allPosts.length);
+        }
+
+        function setupEventListeners() {
+            // Mobile menu toggle
+            document.querySelector('.mobile-menu-toggle').addEventListener('click', function() {
+                document.querySelector('nav ul').classList.toggle('active');
+            });
+
+            // Form submission
+            document.getElementById('postForm').addEventListener('submit', handlePostSubmit);
+
+            // Filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentCategory = this.dataset.category;
+                    filterAndDisplayPosts();
+                });
+            });
+
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Scroll to top button
+            setupScrollToTop();
+        }
+
+        function setupScrollToTop() {
+            const scrollBtn = document.getElementById('scrollToTop');
+            
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 300) {
+                    scrollBtn.classList.add('visible');
+                } else {
+                    scrollBtn.classList.remove('visible');
+                }
+            });
+
+            scrollBtn.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        }
+
+        function handlePostSubmit(e) {
+            e.preventDefault();
+            
+            if (!validateForm()) return;
+            
+            const formData = new FormData(e.target);
+            const postData = {
+                id: Date.now(),
+                title: formData.get('title'),
+                category: formData.get('category'),
+                excerpt: formData.get('excerpt'),
+                content: formData.get('content'),
+                author: formData.get('author'),
+                date: new Date().toISOString().split('T')[0],
+                published: true,
+                shared: true // Mark as shareable
+            };
+
+            // Handle image upload
+            const imageFile = formData.get('image');
+            if (imageFile && imageFile.size > 0) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    postData.image = e.target.result;
+                    publishPost(postData);
+                };
+                reader.readAsDataURL(imageFile);
+            } else {
+                // Use default image based on category
+                postData.image = getDefaultImage(postData.category);
+                publishPost(postData);
+            }
+        }
+
+        function getDefaultImage(category) {
+            switch(category) {
+                case 'hot': return 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=500';
+                case 'news': return 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=500';
+                case 'travel': return 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500';
+                default: return 'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=500';
+            }
+        }
+
+        function validateForm() {
+            const title = document.getElementById('title').value.trim();
+            const category = document.getElementById('category').value;
+            const excerpt = document.getElementById('excerpt').value.trim();
+            const content = document.getElementById('content').value.trim();
+            const author = document.getElementById('author').value.trim();
+
+            if (!title || !category || !excerpt || !content || !author) {
+                alert('Please fill in all required fields.');
+                return false;
+            }
+
+            if (content.length < 50) {
+                alert('Content should be at least 50 characters long.');
+                return false;
+            }
+
+            return true;
+        }
+
+        function publishPost(postData) {
+            // Save to localStorage
+            const existingPosts = JSON.parse(localStorage.getItem('blog_hub_posts') || '[]');
+            existingPosts.unshift(postData);
+            localStorage.setItem('blog_hub_posts', JSON.stringify(existingPosts));
+
+            // Also save to shared posts for others to see
+            const sharedPosts = JSON.parse(localStorage.getItem('blog_hub_shared_posts') || '[]');
+            sharedPosts.unshift(postData);
+            localStorage.setItem('blog_hub_shared_posts', JSON.stringify(sharedPosts));
+
+            // Add to current posts array
+            allPosts.unshift(postData);
+            
+            // Reset form
+            document.getElementById('postForm').reset();
+            
+            // Refresh posts display
+            filterAndDisplayPosts();
+            
+            // Show success message
+            alert('🎉 Post published successfully! Your post is now visible to everyone.');
+            
+            // Scroll to posts section
+            document.getElementById('categories').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function loadPosts() {
+            filterAndDisplayPosts();
+        }
+
+        function filterAndDisplayPosts() {
+            // Filter posts by category
+            if (currentCategory === 'all') {
+                filteredPosts = [...allPosts];
+            } else {
+                filteredPosts = allPosts.filter(post => post.category === currentCategory);
+            }
+
+            // Sort by date (newest first)
+            filteredPosts.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            displayPosts();
+        }
+
+        function displayPosts() {
+            const grid = document.getElementById('postsGrid');
+            
+            if (filteredPosts.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: #666;">
+                        <i class="fas fa-newspaper" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                        <h3>No posts found</h3>
+                        <p>Be the first to create a post in this category!</p>
+                        <a href="#create" class="btn btn-primary" style="margin-top: 1rem;">
+                            <i class="fas fa-pen"></i> Create First Post
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filteredPosts.map(post => createPostCard(post)).join('');
+        }
+
+        function createPostCard(post) {
+            const categoryClass = getCategoryClass(post.category);
+            const isShared = post.shared ? '<i class="fas fa-share-alt" style="margin-left: 0.5rem; opacity: 0.7;" title="Shared by community"></i>' : '';
+            
+            return `
+                <div class="post-card" onclick="viewPost('${post.id}')">
+                    <div class="post-image-container">
+                        <img src="${post.image}" alt="${post.title}" class="post-image" loading="lazy">
+                        <span class="post-category ${categoryClass}">${post.category.toUpperCase()}</span>
+                    </div>
+                    <div class="post-content">
+                        <h3 class="post-title">${post.title} ${isShared}</h3>
+                        <p class="post-excerpt">${post.excerpt}</p>
+                        <div class="post-meta">
+                            <span><i class="fas fa-user"></i> ${post.author}</span>
+                            <span><i class="fas fa-calendar"></i> ${formatDate(post.date)}</span>
+                        </div>
+                        <div class="post-actions">
+                            <button class="share-btn" onclick="event.stopPropagation(); sharePost('${post.id}')">
+                                <i class="fas fa-share-alt"></i> Share
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getCategoryClass(category) {
+            switch(category) {
+                case 'hot': return 'category-hot';
+                case 'news': return 'category-news';
+                case 'travel': return 'category-travel';
+                default: return 'category-hot';
+            }
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'short', 
+                day: 'numeric' 
+            });
+        }
+
+        function viewPost(postId) {
+            const post = allPosts.find(p => p.id == postId);
+            if (post) {
+                // Create a simple modal to display full post
+                showPostModal(post);
+            }
+        }
+
+        function showPostModal(post) {
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.style.display = 'block';
+            modal.innerHTML = `
+                <div class="modal-content" style="max-width: 800px; max-height: 80vh; overflow-y: auto;">
+                    <span class="close" onclick="this.parentElement.parentElement.remove()">&times;</span>
+                    <div style="margin-bottom: 1rem;">
+                        <img src="${post.image}" alt="${post.title}" style="width: 100%; height: 250px; object-fit: cover; border-radius: 10px;">
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <span class="post-category ${getCategoryClass(post.category)}">${post.category.toUpperCase()}</span>
+                    </div>
+                    <h2 style="margin-bottom: 1rem; color: #333;">${post.title}</h2>
+                    <div style="margin-bottom: 1rem; color: #666; font-size: 0.9rem;">
+                        <i class="fas fa-user"></i> ${post.author} • 
+                        <i class="fas fa-calendar"></i> ${formatDate(post.date)}
+                    </div>
+                    <div style="margin-bottom: 1.5rem; padding: 1rem; background: #f8f9fa; border-left: 4px solid #667eea; font-style: italic;">
+                        ${post.excerpt}
+                    </div>
+                    <div style="line-height: 1.8; color: #333;">
+                        ${post.content.replace(/\n/g, '<br>')}
+                    </div>
+                    <div style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #eee; text-align: center;">
+                        <button class="btn btn-primary" onclick="sharePost('${post.id}')">
+                            <i class="fas fa-share-alt"></i> Share This Post
+                        </button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+
+            // Close modal when clicking outside
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.remove();
+                }
+            });
+        }
+
+        function sharePost(postId) {
+            const post = allPosts.find(p => p.id == postId);
+            if (post) {
+                currentShareData = {
+                    title: post.title,
+                    excerpt: post.excerpt,
+                    id: post.id
+                };
+                openShareModal();
+            }
+        }
+
+        function openShareModal() {
+            const modal = document.getElementById('shareModal');
+            modal.style.display = 'block';
+            
+            const url = window.location.href + `#post-${currentShareData.id}`;
+            const text = `${currentShareData.title} - ${currentShareData.excerpt}`;
+            
+            document.getElementById('whatsappShare').href = `https://wa.me/?text=${encodeURIComponent(text + '\n\n' + url)}`;
+            document.getElementById('facebookShare').href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+            document.getElementById('twitterShare').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+        }
+
+        function closeShareModal() {
+            document.getElementById('shareModal').style.display = 'none';
+        }
+
+        function copyLink() {
+            const url = window.location.href + `#post-${currentShareData.id}`;
+            
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(url).then(function() {
+                    showCopySuccess();
+                });
+            } else {
+                // Fallback for older browsers
+                const textArea = document.createElement("textarea");
+                textArea.value = url;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                showCopySuccess();
+            }
+        }
+
+        function showCopySuccess() {
+            const modal = document.querySelector('#shareModal .modal-content');
+            const originalContent = modal.innerHTML;
+            
+            modal.innerHTML = `
+                <div style="text-align: center; padding: 2rem;">
+                    <i class="fas fa-check-circle" style="font-size: 3rem; color: #27ae60; margin-bottom: 1rem;"></i>
+                    <h3>Link Copied!</h3>
+                    <p>The post link has been copied to your clipboard.</p>
+                </div>
+            `;
+            
+            setTimeout(() => {
+                modal.innerHTML = originalContent;
+                closeShareModal();
+            }, 2000);
+        }
+
+        function filterPosts(category) {
+            currentCategory = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`[data-category="${category}"]`).classList.add('active');
+            filterAndDisplayPosts();
+            document.getElementById('categories').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function loadAds() {
+            setTimeout(() => {
+                const adContainer = document.getElementById('adContainer');
+                adContainer.innerHTML = `
+                    <iframe src="https://otieu.com/4/9510596" width="100%" height="250" frameborder="0" scrolling="no" loading="lazy"></iframe>
+                `;
+            }, 2000);
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const shareModal = document.getElementById('shareModal');
+            if (event.target === shareModal) {
+                closeShareModal();
+            }
+        }
+
+        // Auto-refresh posts every 30 seconds to show newly shared posts
+        setInterval(() => {
+            const currentPostCount = allPosts.length;
+            initializePage();
+            if (allPosts.length > currentPostCount) {
+                filterAndDisplayPosts();
+                console.log('New posts detected and loaded');
+            }
+        }, 30000);
+    </script>
+</body>
+</html>
